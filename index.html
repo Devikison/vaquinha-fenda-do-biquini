@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0e13">
+<title>Vaquinha Fenda do Biquíni</title>
+<meta name="claude:search" content="Lista de vaquinha para dividir os custos de um encontro de um grupo de CS2. Cada player toca em Adicionar player, escreve o nome e marca se já pagou, sem login; o admin confere e edita os players, a página mostra o total arrecadado e o valor da coleta por pessoa, e qualquer um copia o resumo e a chave Pix para o grupo. Visual escuro com banner ilustrado no topo e cores de pôr do sol (azul, violeta, rosa, coral e dourado) passando devagar.">
+<meta name="description" content="Confra 12/12 na Casa do Pedro. Valor da coleta: R$ 80 por pessoa. Entre na lista e marque se já pagou.">
+<meta property="og:title" content="Vaquinha Fenda do Biquíni">
+<meta property="og:description" content="Confra 12/12 – R$ 80 por pessoa. Entre na lista e marque se já pagou.">
+<meta property="og:image" content="https://devikison.github.io/vaquinha-fenda-do-biquini/banner.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: resenha de amigos, direto e com energia de partida
+   IDEA: o placar (TAB) de uma partida de CS jogada no fundo do mar: quem já pagou
+   PICTURE: o banner do grupo no topo, depois o placar e o total arrecadado
+   COLOUR and TYPE: paleta Vice City Sunset (azul elétrico, violeta, rosa, coral, dourado) sobre quase-preto; Chakra Petch + Barlow
+   LAYOUT: uma coluna centralizada de 640px, primeiro para o celular; dados da confra fixos, só a lista muda */
+:root{color-scheme:dark;--bg:#0d0e13;--card:#17181f;--card2:#21222c;--ink:#f6f2fb;--mut:#a9a3b8;--line:#2d2c3a;
+--blue:#4a44c6;--violet:#b23bc4;--pink:#e2489c;--coral:#f47b58;--gold:#fcac43;
+--ct:#8f8aff;--ctbg:#24224f;--tr:#f47b58;--trbg:#3a1f1c;--sunset:linear-gradient(90deg,#4a44c6,#b23bc4,#e2489c,#f47b58,#fcac43)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,.num{font-family:"Chakra Petch",Barlow,sans-serif}
+.hero{position:relative;max-width:900px;margin:0 auto;aspect-ratio:16/9;max-height:62vh}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,var(--bg))}
+@media(min-width:900px){.hero{margin-top:20px;border-radius:20px;overflow:hidden}}
+.wrap{max-width:640px;margin:0 auto;padding:6px 16px max(48px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+h1{margin:0;font-size:clamp(26px,7.5vw,40px);line-height:1.1;text-wrap:balance;padding:4px 8px}
+/* faixa que corre: degradê espelhado (começa e termina no azul) em ladrilho de 200%; andar 200% = um ladrilho inteiro, então o recomeço não tem emenda */
+.flow{background-image:linear-gradient(90deg,#4a44c6,#b23bc4,#e2489c,#f47b58,#fcac43,#f47b58,#e2489c,#b23bc4,#4a44c6);background-size:200% 100%;background-repeat:repeat-x;animation:flow 9s linear infinite}
+@keyframes flow{from{background-position:0% 0}to{background-position:-200% 0}}
+h1.flow{-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.pen{flex:none;width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:10px;background:transparent;border:1px solid transparent;color:var(--pink)}
+.pen svg,.cp svg{width:18px;height:18px}
+.pen.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;text-align:left}
+.fields .full{grid-column:1/-1}
+.f .lb{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 4px 2px}
+.val{flex:1;font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.box{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px 3px 3px 12px;height:48px}
+.box:focus-within{border-color:var(--pink)}
+.box input{flex:1;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:transparent;border:0;outline:0;height:100%;width:100%;padding:0}
+.box input[readonly]{cursor:default}
+.box input::placeholder{color:#7a748a;font-weight:500}
+.box input::-webkit-calendar-picker-indicator{filter:invert(.8)}
+.box input[readonly]::-webkit-calendar-picker-indicator{display:none}
+.cp{flex:none;height:40px;min-height:40px;padding:0 10px;display:flex;align-items:center;gap:6px;border-radius:10px;font-size:14px;color:var(--gold);background:var(--card2)}
+.board{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 18px 20px;box-shadow:0 14px 34px -20px #000;text-align:center}
+.board .strip{position:absolute;inset:0 0 auto;height:4px}
+.score{display:flex;justify-content:center}
+.side small{display:block;font-weight:600;color:var(--mut);font-size:14px;margin-top:4px}
+.num{font-size:clamp(48px,15vw,72px);line-height:1;font-weight:700}
+.ct{color:var(--ct)}.tr{color:var(--tr)}
+.vs{font-family:"Chakra Petch";color:var(--mut);font-size:18px;padding:0 8px}
+.bar{height:14px;background:var(--card2);border-radius:99px;margin:20px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sunset);background-size:var(--bw,100%) 100%;border-radius:99px;transition:width .6s ease}
+.money{font-weight:600;font-size:17px}
+.money2{color:var(--mut);font-size:15px;margin-top:2px}
+.tot{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.tot small{display:block;font-weight:600;color:var(--mut);font-size:14px;margin-bottom:6px}
+.tot .num{font-size:clamp(34px,10vw,48px);color:var(--gold)}
+.cota{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:linear-gradient(180deg,#22c55e26,#16a34a1f);border:1px solid #4ade8080;color:#86efac;box-shadow:0 0 0 3px #22c55e14,0 8px 22px -12px #22c55eaa;border-radius:99px;padding:8px 16px;font-size:16px;font-weight:600}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.pri{background:linear-gradient(90deg,var(--pink),var(--coral));color:#fff;border:0;height:54px;font-size:17px}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* From Uiverse.io by Yaseen549 - https://uiverse.io/Yaseen549/wise-elephant-58
+   MIT License, Copyright (c) Yaseen549 (Yaseen)
+   Convertido de Tailwind para CSS puro. */
+.smash{position:relative;width:100%;min-height:0;padding:16px 32px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.05em;border-radius:16px;background:linear-gradient(90deg,#b23bc4,#e2489c 55%,#f47b58);border:0;border-bottom:8px solid #8e2a74;transition:all .1s cubic-bezier(.4,0,.2,1);box-shadow:0 15px 25px -10px rgba(226,72,156,.75)}
+.smash:active{border-bottom-width:0;transform:translateY(8px)}
+.smash:focus{outline:none;box-shadow:0 0 0 4px rgba(226,72,156,.45),0 15px 25px -10px rgba(226,72,156,.75)}
+.smash .sh{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;background:linear-gradient(to top,rgba(0,0,0,.2),transparent);pointer-events:none}
+.smash .gl{position:absolute;top:8px;left:12px;width:24px;height:12px;border-radius:99px;background:rgba(255,255,255,.4);filter:blur(2px);pointer-events:none}
+.smash .lbl{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;filter:drop-shadow(0 4px 3px rgba(0,0,0,.07)) drop-shadow(0 2px 2px rgba(0,0,0,.06))}
+.smash svg{width:24px;height:24px;animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}
+@keyframes pulse{50%{opacity:.5}}
+/* abrir/fechar suave: cada parte fica numa caixa que cresce de 0 até a altura do conteúdo (grid 0fr -> 1fr), sem medir nada no JS */
+.addbox{display:flex;flex-direction:column}
+.fold{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .5s cubic-bezier(.22,.8,.3,1),opacity .4s ease}
+.fold>*{min-height:0}
+.fold.shut{grid-template-rows:0fr;opacity:0;pointer-events:none}
+.fold.btnw{overflow:hidden;padding:0 0 14px;margin:0 0 -14px}
+.fold.btnw.shut{padding-bottom:0;margin-bottom:0}
+.sheetw{overflow:hidden}
+.sheetw>.in2{overflow:hidden}
+.sheet{display:flex;background:var(--card);border:1px solid var(--pink);border-radius:18px;padding:18px;flex-direction:column;gap:12px;transform:translateY(0);transition:transform .5s cubic-bezier(.22,.8,.3,1)}
+.sheetw.shut .sheet{transform:translateY(-10px)}
+.sheet h3{margin:0;font:700 18px "Chakra Petch",sans-serif;text-align:center}
+input.in{font:inherit;font-size:16px;padding:0 14px;height:52px;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input.in::placeholder{color:#7a748a}
+input.in:focus{border-color:var(--pink);outline:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{height:48px;background:var(--bg)}
+.seg button[aria-pressed=true]{border-color:transparent}
+.seg .y[aria-pressed=true]{background:var(--blue);color:#fff}
+.seg .n[aria-pressed=true]{background:var(--coral);color:#1d0d06}
+.acts{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.acts .pri{height:50px}
+.team{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.team h2{font-size:18px;margin:0;display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.team h2{background:var(--card2)}
+.team h2 span{font:600 14px Barlow,sans-serif;padding:4px 12px;border-radius:99px;background:var(--ctbg);color:var(--ct);white-space:nowrap}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;padding:8px 8px 8px 16px;border-top:1px solid var(--line)}
+.adm li{grid-template-columns:minmax(0,1fr) auto auto auto}
+li:first-child{border-top:0}
+li .n{font-size:17px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+li .v{color:var(--mut);font-size:15px;white-space:nowrap}
+.tg{min-width:92px;padding:0 10px;height:40px;min-height:40px}
+.tg{background:var(--blue);color:#fff;border-color:var(--blue)}
+.st{min-width:92px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--ctbg);color:var(--ct);font-weight:600;font-size:15px;padding:0 10px;border:1px solid transparent}
+button.st{min-height:40px}
+li .i{color:var(--mut);font-weight:600;margin-right:6px}
+li .pen{color:var(--mut)}
+.adm li.ed-row{grid-template-columns:minmax(0,1fr) 84px auto auto;background:var(--card2)}
+li.ed-row input{font:inherit;font-size:16px;height:42px;border:1px solid var(--pink);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
+li.ed-row input::placeholder{color:#7a748a}
+.ok{height:42px;min-height:42px;background:var(--pink);color:#fff;border-color:var(--pink);padding:0 12px}
+.del{width:42px;height:42px;min-height:42px;padding:0;display:grid;place-items:center;color:var(--tr);background:transparent}
+.del svg{width:18px;height:18px}
+li.empty{display:block;color:var(--mut);padding:16px;text-align:center}
+.copy{width:100%;height:52px}
+.adm-only{display:none}.adm .adm-only{display:grid}
+.ro .wr{display:none}.ro li{grid-template-columns:minmax(0,1fr) auto}
+#msg{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:9;width:max-content;max-width:calc(100vw - 24px);font-weight:600}
+#msg button{min-height:34px;background:transparent;color:inherit;border-color:currentColor}
+.note{color:var(--mut);font-size:14px;text-align:center;margin:0}
+textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px;display:none}
+@media(max-width:380px){li{padding-left:12px;gap:4px}.tg,.st{min-width:80px;padding:0 6px}.adm li.ed-row{grid-template-columns:minmax(0,1fr) 70px auto auto}.ok{padding:0 8px}.cp span{display:none}}
+@media(prefers-reduced-motion:reduce){.fold,.sheet{transition:none}.flow,.smash svg{animation:none}.bar i{transition:none}button:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="hero"><img src="banner.jpg" alt="Banner do grupo: Fenda do Biquíni CS2" width="1344" height="756"></div>
+<div class="wrap" id="app">
+<header>
+  <h1 id="titulo" class="flow">Vaquinha Fenda do Biquíni</h1>
+  <div class="fields">
+    <div class="f full"><span class="lb">Local</span><div class="box"><span class="val" id="local">Casa do Pedro Buceto</span></div></div>
+    <div class="f"><span class="lb">Valor por pessoa</span><div class="box"><span class="val" id="cota">R$ 80,00</span></div></div>
+    <div class="f"><span class="lb">Data</span><div class="box"><span class="val" id="data">12/12/2026</span></div></div>
+    <div class="f full"><span class="lb">Chave Pix</span><div class="box"><span class="val" id="pix">84841532072</span><button class="cp" id="copyPix" aria-label="Copiar chave Pix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Copiar</span></button></div></div>
+    <div class="f full"><span class="lb">Nome do titular</span><div class="box"><span class="val" id="recebedor">Leonardo Silva da Costa</span></div></div>
+  </div>
+</header>
+
+<section class="board" aria-label="Placar"><i class="strip flow" aria-hidden="true"></i>
+  <div class="score">
+    <div class="side"><div class="num ct" id="nP">0</div><small>Pagaram</small></div>
+  </div>
+  <div class="tot"><small>Arrecadado até agora</small><div class="num" id="arrec">R$ 0</div></div>
+  <div class="cota" id="cotaTxt">Valor da coleta: R$ 80 por pessoa</div>
+</section>
+
+<div class="addbox wr">
+<div class="fold btnw" id="btnw"><div>
+<!-- From Uiverse.io by Yaseen549 - https://uiverse.io/Yaseen549/wise-elephant-58
+     MIT License, Copyright (c) Yaseen549 (Yaseen) -->
+<button class="smash" id="abrir" aria-expanded="false" aria-controls="sheet">
+  <span class="sh" aria-hidden="true"></span>
+  <span class="gl" aria-hidden="true"></span>
+  <span class="lbl"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>Adicionar player</span>
+</button>
+</div></div>
+<div class="fold sheetw shut" id="sheetw" aria-hidden="true"><div class="in2">
+<form class="sheet" id="sheet">
+  <h3>Novo player</h3>
+  <input class="in" id="nome" placeholder="Digite seu nome e sobrenome aqui" autocomplete="off" enterkeyhint="done" aria-label="Nome e sobrenome" maxlength="40">
+  <div class="seg" role="group" aria-label="Pagamento">
+    <button type="button" class="y" data-pg="1" aria-pressed="false">Já paguei ✓</button>
+    <button type="button" class="n" data-pg="0" aria-pressed="true">Vou pagar</button>
+  </div>
+  <div class="acts"><button type="button" id="cancelar">Cancelar</button><button class="pri" type="submit">Salvar</button></div>
+</form>
+</div></div>
+</div>
+
+<div class="team"><h2>Lista da confra <span id="hT">0/0 pagos</span></h2><ul id="lista"></ul></div>
+
+<button class="copy" id="copiar">Copiar lista pro grupo do WhatsApp</button>
+<textarea id="txt" aria-label="Texto para copiar" readonly></textarea>
+<p class="note" id="status">Carregando a lista…</p>
+</div>
+<div id="msg" role="status"><span id="msgT"></span><button id="msgB">Desfazer</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const TITULO='Vaquinha Fenda do Biquíni';
+const API='https://gejfgnsljamxgidefyyj.supabase.co/rest/v1';
+const KEY='sb_publishable_eiOe4KPUdIhPg011EYbhXA_eiC-bFO6';
+const H={apikey:KEY,'Content-Type':'application/json'};
+const brl=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
+const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+const cfg={local:'Casa do Pedro Buceto',cota:80,data:'2026-12-12',pix:'84841532072',recebedor:'Leonardo Silva da Costa'};
+let players=[],isAdm=false,pin='',undo=null,msgTimer,editing=null,draft={},novoPago=false,loaded=false;
+const hasV=p=>p.valor!=null&&p.valor!=='';
+const cota=()=>Number(cfg.cota)||0;
+const val=p=>hasV(p)?Number(p.valor):cota();
+
+/* banco */
+async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{...H,...(opt.headers||{})}});
+  if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}throw new Error(m||r.status)}return r.status===204?null:r.json().catch(()=>null)}
+async function load(){try{players=await api('/players?select=*&order=criado_em.asc,id.asc');loaded=true;
+    if(editing&&!players.some(p=>p.id===editing))editing=null;
+    const act=document.activeElement;if(!(editing&&act&&act.dataset&&act.dataset.f))render();
+    $('status').textContent=isAdm?'Modo admin: o lápis edita ou apaga um player e o ✅ desmarca o pagamento.':'Toque em Adicionar player, escreva seu nome e diga se já pagou.'}
+  catch(e){if(!loaded)$('status').textContent='Não consegui carregar a lista. Confira a internet e atualize a página.'}}
+const adm=(acao,extra)=>api('/rpc/admin_player',{method:'POST',body:JSON.stringify({pin,acao,...extra})});
+
+function render(){
+  const c=cota(),pagos=players.filter(p=>p.pago);
+  const arr=pagos.reduce((s,p)=>s+val(p),0);
+  $('nP').textContent=pagos.length;$('hT').textContent=pagos.length+'/'+players.length+' pagos';
+  $('arrec').textContent=brl(arr).replace(',00','');
+  $('cotaTxt').textContent='Valor da coleta: '+brl(c).replace(',00','')+' por pessoa';
+  const row=(p,i)=>editing===p.id&&isAdm?`<li class="ed-row" data-id="${esc(p.id)}">
+      <input data-f="nome" value="${esc(draft.nome)}" placeholder="Nome e sobrenome" aria-label="Nome" maxlength="40">
+      <input data-f="valor" type="number" min="0" step="1" inputmode="decimal" value="${esc(draft.valor)}" placeholder="R$ ${esc(c.toFixed(0))}" aria-label="Valor pago">
+      <button class="ok" data-a="ok">Salvar</button>
+      <button class="del" data-a="del" aria-label="Remover ${esc(p.nome)}">${TRASH}</button></li>`
+    :`<li data-id="${esc(p.id)}"><span class="n"><span class="i">${i+1}.</span>${esc(p.nome)}</span>
+      <span class="v">${esc(brl(val(p)).replace(',00',''))}</span>
+      ${p.pago?(isAdm?`<button class="st" data-a="tg" aria-label="Marcar ${esc(p.nome)} como não pago">✅ Pago</button>`:'<span class="st">✅ Pago</span>'):'<button class="tg" data-a="tg">Pagou ✓</button>'}
+      ${isAdm?`<button class="pen" data-a="edit" aria-label="Editar ${esc(p.nome)}">${PEN}</button>`:''}</li>`;
+  $('lista').innerHTML=players.map(row).join('')||(loaded?'<li class="empty">Toque em Adicionar player para entrar na lista.</li>':'<li class="empty">Carregando…</li>');
+}
+function fillCfg(){const d=cfg.data?cfg.data.split('-').reverse().join('/'):'';
+  [['local',cfg.local],['cota',cfg.cota?brl(cfg.cota):''],['data',d],['pix',cfg.pix],['recebedor',cfg.recebedor]].forEach(([id,v])=>$(id).textContent=v||'–')}
+function toast(t,fn){clearTimeout(msgTimer);$('msgT').textContent=t;$('msgB').style.display=fn?'':'none';undo=fn;$('msg').style.display='flex';msgTimer=setTimeout(()=>$('msg').style.display='none',6000)}
+$('msgB').onclick=()=>{if(undo)undo();undo=null;$('msg').style.display='none'};
+async function w(fn){try{await fn();await load();return true}catch(e){toast('Não deu para salvar. Confira a internet e tente de novo.');await load();return false}}
+
+/* Adicionar player */
+function setPago(v){novoPago=v;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pg==='1'===v)))}
+let tFoco;
+function abrir(on){clearTimeout(tFoco);
+  $('btnw').classList.toggle('shut',on);$('sheetw').classList.toggle('shut',!on);
+  $('sheetw').setAttribute('aria-hidden',String(!on));$('btnw').setAttribute('aria-hidden',String(on));
+  $('abrir').setAttribute('aria-expanded',String(on));$('abrir').tabIndex=on?-1:0;
+  document.querySelectorAll('#sheet input,#sheet button').forEach(el=>el.tabIndex=on?0:-1);
+  if(on){setPago(false);$('nome').value='';tFoco=setTimeout(()=>{try{$('nome').focus({preventScroll:true})}catch(e){$('nome').focus()}
+      const r=$('sheet').getBoundingClientRect();if(r.bottom>innerHeight)scrollBy({top:r.bottom-innerHeight+24,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},420)}
+  else tFoco=setTimeout(()=>{try{$('abrir').focus({preventScroll:true})}catch(e){}},420)}
+document.querySelectorAll('#sheet input,#sheet button').forEach(el=>el.tabIndex=-1);
+$('abrir').onclick=()=>abrir(true);
+$('cancelar').onclick=()=>abrir(false);
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setPago(b.dataset.pg==='1'));
+let enviando=false;
+$('sheet').addEventListener('submit',async e=>{e.preventDefault();if(enviando)return;
+  const nome=$('nome').value.replace(/\s+/g,' ').trim().slice(0,40);if(!nome){$('nome').focus();return}
+  enviando=true;const pg=novoPago;
+  const ok=await w(()=>api('/players',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({nome,pago:pg,pago_em:pg?new Date().toISOString():null})}));
+  enviando=false;if(ok){abrir(false);toast(pg?nome+' entrou como pago.':nome+' entrou na lista.')}});
+
+/* linhas */
+function saveRow(p){const nome=(draft.nome||'').trim().slice(0,40)||p.nome,valor=draft.valor===''||draft.valor==null?null:Number(draft.valor);
+  editing=null;render();if(nome!==p.nome||String(valor??'')!==String(p.valor??''))w(()=>adm('editar',{pid:p.id,novo_nome:nome,novo_valor:valor}))}
+function onList(e){const li=e.target.closest('li[data-id]');if(!li)return;const p=players.find(x=>x.id===li.dataset.id);if(!p)return;
+  const a=e.target.closest('[data-a]')?.dataset.a;
+  if(a==='tg'){
+    if(!p.pago){p.pago=true;render();w(()=>api('/players?id=eq.'+encodeURIComponent(p.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({pago:true,pago_em:new Date().toISOString()})}));return}
+    if(!isAdm)return;
+    w(()=>adm('pago',{pid:p.id,novo_pago:false}));toast(p.nome+' marcado como não pago.',()=>w(()=>adm('pago',{pid:p.id,novo_pago:true})))}
+  if(a==='edit'&&isAdm){if(editing){const q=players.find(x=>x.id===editing);if(q)saveRow(q)}editing=p.id;draft={nome:p.nome,valor:p.valor??''};render();
+    const inp=document.querySelector(`li[data-id="${CSS.escape(p.id)}"] input`);if(inp){inp.focus();inp.select()}}
+  if(a==='ok'&&isAdm)saveRow(p);
+  if(a==='del'&&isAdm){editing=null;const back={nome:p.nome,pago:p.pago};
+    w(()=>adm('apagar',{pid:p.id}));
+    toast(p.nome+' removido.',()=>w(async()=>{await api('/players',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({nome:back.nome,pago:back.pago,pago_em:back.pago?new Date().toISOString():null})})}))}}
+function onInput(e){const f=e.target.dataset.f;if(f)draft[f]=e.target.value}
+function onKey(e){if(!e.target.dataset.f)return;const p=players.find(x=>x.id===editing);if(!p)return;
+  if(e.key==='Enter'){e.preventDefault();saveRow(p)}if(e.key==='Escape'){editing=null;render()}}
+$('lista').addEventListener('click',onList);$('lista').addEventListener('input',onInput);$('lista').addEventListener('keydown',onKey);
+
+async function copiar(t,okMsg){try{await navigator.clipboard.writeText(t);toast(okMsg)}catch(e){$('txt').style.display='block';$('txt').value=t;$('txt').select();toast('Copie o texto que apareceu abaixo.')}}
+$('copyPix').onclick=()=>copiar(cfg.pix,'Chave Pix copiada.');
+$('copiar').onclick=()=>{const d=cfg.data.split('-').reverse().slice(0,2).join('/');
+  const pg=players.filter(p=>p.pago);let n=0;
+  const t=[`*${TITULO}*`,`Dia ${d} – ${cfg.local}`,`Valor da coleta: ${brl(cota())} por pessoa`,`Chave Pix: ${cfg.pix} – ${cfg.recebedor}`,'',
+    ...players.map(p=>`${++n}. ${p.nome} ${p.pago?'✅':'❌'}`),'',`✅ Pagaram: ${pg.length} | Arrecadado: ${brl(pg.reduce((t,p)=>t+val(p),0))}`,'',location.origin+location.pathname].join('\n');
+  copiar(t,'Lista copiada. É só colar no grupo.')};
+
+/* admin: entra pelo link com #admin-PIN, sem digitar nada */
+(async()=>{
+  const m=location.hash.match(/^#admin-(\d{4,10})$/);
+  if(m){try{sessionStorage.setItem('vq_pin',m[1])}catch(e){}history.replaceState(null,'',location.pathname)}
+  try{pin=m?m[1]:(sessionStorage.getItem('vq_pin')||'')}catch(e){pin=m?m[1]:''}
+  if(pin){try{await adm('checar',{});isAdm=true}catch(e){isAdm=false;pin='';try{sessionStorage.removeItem('vq_pin')}catch(_){}}}
+  $('app').classList.toggle('adm',isAdm);
+  await load();
+  setInterval(()=>{if(!document.hidden)load()},8000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+})();
+fillCfg();render();
+}
+</script>
+</body>
+</html>

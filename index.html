@@ -223,7 +223,7 @@ textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border
     <div class="f"><span class="lb">Data</span><div class="box"><span class="val" id="data">12/12/2026</span></div></div>
     <div class="f full"><span class="lb">Chave Pix</span><div class="box"><span class="val" id="pix">99984538068</span><button class="cp" id="copyPix" aria-label="Copiar chave Pix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Copiar</span></button></div></div>
     <div class="f full"><span class="lb">Nome do titular</span><div class="box"><span class="val" id="recebedor">Pedro Correa Buceto</span></div></div>
-    <div class="f full"><span class="lb">Banco</span><div class="box"><span class="val" id="banco">SICOB</span></div></div>
+    <div class="f full"><span class="lb">Banco</span><div class="box"><span class="val" id="banco">Sicoob</span></div></div>
   </div>
 </header>
 
@@ -301,7 +301,7 @@ const brl=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'B
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
 const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
-const cfg={local:'Casa do Pedro Buceto',cota:80,data:'2026-12-12',pix:'99984538068',recebedor:'Pedro Correa Buceto',banco:'SICOB'};
+const cfg={local:'Casa do Pedro Buceto',cota:80,data:'2026-12-12',pix:'99984538068',recebedor:'Pedro Correa Buceto',banco:'Sicoob'};
 let players=[],isAdm=false,pin='',undo=null,msgTimer,editing=null,draft={},novoPago=false,loaded=false;
 const hasV=p=>p.valor!=null&&p.valor!=='';
 const cota=()=>Number(cfg.cota)||0;

@@ -92,6 +92,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .smash svg{width:24px;height:24px;animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}
 @keyframes pulse{50%{opacity:.5}}
 /* abrir/fechar suave: cada parte fica numa caixa que cresce de 0 até a altura do conteúdo (grid 0fr -> 1fr), sem medir nada no JS */
+/* ícones de arma no botão: AK-47 à esquerda, M4A4 espelhada à direita, ambas apontando para o texto */
+.smash .gun{width:66px;height:20px;flex:none;animation:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.smash .gun.m4{transform:scaleX(-1)}
+.smash .lbl{gap:12px}
+.smash .tx{white-space:nowrap}
+@media(max-width:380px){.smash{padding-left:14px;padding-right:14px}.smash .gun{width:54px;height:16px}.smash .lbl{gap:8px}}
 .addbox{display:flex;flex-direction:column}
 .fold{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .5s cubic-bezier(.22,.8,.3,1),opacity .4s ease}
 .fold>*{min-height:0}
@@ -145,6 +151,9 @@ li.empty{display:block;color:var(--mut);padding:16px;text-align:center}
 .note{color:var(--mut);font-size:14px;text-align:center;margin:0}
 textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px;display:none}
 @media(max-width:380px){li{padding-left:12px;gap:4px}.tg,.st{min-width:80px;padding:0 6px}.adm li.ed-row{grid-template-columns:minmax(0,1fr) 70px auto auto}.ok{padding:0 8px}.cp span{display:none}}
+/* computador: o conteúdo cresce junto, para ficar da mesma largura do banner (900px). No celular nada muda. */
+@media(min-width:768px){.hero{max-height:none}.wrap{zoom:1.15}}
+@media(min-width:960px){.wrap{zoom:1.4}}
 @media(prefers-reduced-motion:reduce){.fold,.sheet{transition:none}.flow,.smash svg{animation:none}.bar i{transition:none}button:active{transform:none}}
 </style>
 </head>
@@ -232,7 +241,37 @@ textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border
 <button class="smash" id="abrir" aria-expanded="false" aria-controls="sheet">
   <span class="sh" aria-hidden="true"></span>
   <span class="gl" aria-hidden="true"></span>
-  <span class="lbl"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>Adicionar player</span>
+  <span class="lbl"><svg class="gun" viewBox="0 0 120 36" fill="currentColor" aria-hidden="true"><title>AK-47</title>
+<path d="M35 10.6 L6 15.2 Q3.4 15.7 3.2 18 L2.6 24.6 Q2.5 26.6 4.4 26.2 L21 21.8 Q29 19.6 35 19.2 Z"/>
+<path d="M34.6 10.8 Q34.8 9.2 37 9.2 L66.5 9.2 L66.5 19.3 L34.6 19.3 Z"/>
+<rect x="61" y="7.2" width="6.6" height="2.6" rx=".5"/>
+<path d="M39.8 19 H46.4 L43 30.2 Q42.6 31.3 41.3 31.3 H38 Q36.9 31.3 37.2 30.2 Z"/>
+<path d="M45.6 19 V22.6 Q45.6 24 47 24 H53" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M54.4 19 H61.8 Q63.2 26.4 68.8 32.4 L62.2 35.4 Q56 28.4 54.4 19 Z"/>
+<path d="M66.5 12.6 L85 13.1 L85 18 Q76 19.6 66.5 19.3 Z"/>
+<rect x="66.5" y="8.4" width="24" height="3.4" rx="1.5"/>
+<path d="M88.6 8 H91.6 L92.6 15.4 H89 Z"/>
+<rect x="85" y="13.4" width="27" height="2.4"/>
+<rect x="90" y="16.6" width="18" height="1" rx=".5"/>
+<path d="M103 13.6 H108.4 L107 9.2 H105 Z"/><rect x="105.4" y="7.2" width="1.2" height="2.4"/>
+<path d="M111.2 12.6 H117 Q118.4 12.6 118.6 14 L118.8 16.6 H111.2 Z"/>
+<g stroke="rgba(0,0,0,.28)" stroke-width=".7" fill="none"><path d="M35 10.8 V19"/><path d="M66.5 12.8 V19.2"/><path d="M40 13.6 H60"/></g>
+</svg><span class="tx">Adicionar player</span><svg class="gun m4" viewBox="0 0 120 36" fill="currentColor" aria-hidden="true"><title>M4A4</title>
+<path d="M3 11.2 H24 V20.6 H14.4 L5.4 25.6 Q2.6 27 2.6 24 Z"/>
+<rect x="22" y="13.4" width="13" height="4.4" rx=".6"/>
+<rect x="33.6" y="9" width="30" height="4.4" rx=".6"/>
+<path d="M34.4 12.8 H61 V20.4 H38 Q34.4 20.4 34.4 17 Z"/>
+<rect x="36" y="6.4" width="26.4" height="2.8" rx=".4"/>
+<path d="M39.4 20 H45.8 L42.6 30.6 Q42.2 31.6 41 31.6 H37.6 Q36.6 31.6 36.9 30.6 Z"/>
+<path d="M45 20 V23 Q45 24.2 46.2 24.2 H51" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M51 20 H58.6 L60.8 33.2 L53 34.2 Z"/>
+<rect x="63.4" y="9.4" width="26" height="8.8" rx="2"/>
+<rect x="63.4" y="7.2" width="26" height="2.4" rx=".4"/>
+<path d="M84.4 7.2 L86.8 2.6 H89 V7.2 Z"/>
+<rect x="89.4" y="12.4" width="19" height="2.6"/>
+<rect x="108" y="11.2" width="8.6" height="5" rx=".7"/>
+<g stroke="rgba(0,0,0,.28)" stroke-width=".7" fill="none"><path d="M38 6.4 V9.2 M41 6.4 V9.2 M44 6.4 V9.2 M47 6.4 V9.2 M50 6.4 V9.2 M53 6.4 V9.2 M56 6.4 V9.2 M59 6.4 V9.2"/><path d="M66 7.2 V9.6 M69 7.2 V9.6 M72 7.2 V9.6 M75 7.2 V9.6 M78 7.2 V9.6 M81 7.2 V9.6"/><path d="M66 11.6 H87 M66 15.6 H87"/><path d="M63.4 9.6 V18"/></g>
+</svg></span>
 </button>
 </div></div>
 <div class="fold sheetw shut" id="sheetw" aria-hidden="true"><div class="in2">
